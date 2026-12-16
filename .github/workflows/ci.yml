@@ -21,7 +21,12 @@ jobs:
         run: cargo fmt --all --check
       - name: Lint
         run: cargo clippy --workspace --all-targets -- -D warnings
-      - name: Test
-        # Exercises start as todo!() stubs, so they only pass once you solve them.
-        # Remove `--exclude m01-basics` after you finish Module 1.
+      - name: Build tests
+        # Every crate's tests must compile, unsolved exercises included.
+        run: cargo test --workspace --no-run
+      - name: Run tests
+        # Unsolved exercises fail by design (todo!() stubs), so they are excluded.
+        # This step runs once a project exists in projects/.
+        # When Module 1 is solved: delete the `if:` line and `--exclude m01-basics`.
+        if: hashFiles('projects/*/Cargo.toml') != ''
         run: cargo test --workspace --exclude m01-basics
