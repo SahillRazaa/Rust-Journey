@@ -1,0 +1,5 @@
+# Cargo aliases: short commands you will type a hundred times a day.
+[alias]
+lint = "clippy --all-targets --all-features -- -D warnings"
+t = "test --workspace"
+m1 = "test -p m01-basics"

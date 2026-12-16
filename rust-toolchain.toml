@@ -1,0 +1,4 @@
+# Pins the toolchain for this repo. rustup reads this automatically when you cd in.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy", "rust-analyzer", "rust-src"]

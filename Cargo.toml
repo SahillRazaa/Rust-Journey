@@ -1,0 +1,22 @@
+# Workspace root: one repo, many crates. This is how real Rust codebases are organised.
+[workspace]
+resolver = "3"
+# `cargo init` inside projects/ adds each new project here automatically.
+members = [
+    "exercises/*",
+]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+authors = ["Sahil Raza Ansari"]
+
+# Lints shared by every crate in the workspace (each crate opts in with `[lints] workspace = true`).
+[workspace.lints.rust]
+unsafe_code = "forbid"          # Phase 5 is where we earn `unsafe`; until then it is off.
+
+[workspace.lints.clippy]
+unwrap_used = "warn"            # House rule: justify every unwrap (tests are exempt, see clippy.toml)
+expect_used = "warn"
+dbg_macro = "warn"
+print_stdout = "allow"
